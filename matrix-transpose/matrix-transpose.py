@@ -13,4 +13,4 @@ def matrix_transpose(A: list) -> np.ndarray:
         for j in range(0,row):
             temp.append(A[j][i])
         ans.append(temp)
-    return ans
+    return np.asarray(ans)
