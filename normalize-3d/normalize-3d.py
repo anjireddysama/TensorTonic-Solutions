@@ -7,11 +7,10 @@ def normalize_3d(v: list) -> np.ndarray:
     # Write code here
     v = np.asarray(v , dtype = np.float64)
     dim = np.ndim(v)
-
     if dim == 1:
         norm = np.sqrt(np.sum(v**2))
-        return np.zeros(v.shape()) if norm == 0 else  v/norm
+        return np.zeros(v.shape()) if norm == 0 else v/norm
     else:
         norm = np.sqrt(np.sum(v**2,axis = 1,keepdims=True))
-        res = np.divide(v,norm,where=norm!=0)
+        res = np.divide(v,norm,out = np.zeros(v.shape),where=norm!=0)
         return res
