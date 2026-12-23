@@ -10,7 +10,7 @@ def normalize_3d(v: list) -> np.ndarray:
 
     if dim == 1:
         norm = np.sqrt(np.sum(v**2))
-        return np.zeros_like(v) if norm == 0 else  v/norm
+        return np.zeros(v.shape()) if norm == 0 else  v/norm
     else:
         norm = np.sqrt(np.sum(v**2,axis = 1,keepdims=True))
         res = np.divide(v,norm,where=norm!=0)
