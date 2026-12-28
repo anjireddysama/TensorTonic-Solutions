@@ -7,5 +7,4 @@ def select_by_index(arr: list, indices: list, axis: int) -> np.ndarray:
     arr = np.asarray(arr,dtype=np.float64)
     if axis == 0:
         return arr[indices]
-    else:
-        return arr[:,indices]
+    return arr[:,indices]
