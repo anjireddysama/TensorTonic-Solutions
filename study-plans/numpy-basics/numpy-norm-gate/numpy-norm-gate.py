@@ -6,9 +6,9 @@ def norm_gate(X: list, W: list, threshold: float) -> np.ndarray:
     """
     X = np.asarray(X,dtype=np.float64)
     W = np.asarray(W,dtype=np.float64)
-    Y = X@W
-    print(Y)
+    Y = np.dot(X,W)
+    #print(Y)
     rowsum = np.sqrt(np.sum(Y**2,axis=1))
-    print(rowsum)
+    #print(rowsum)
     res = np.where((rowsum>=threshold)[:,None],Y,0.0)
     return res
